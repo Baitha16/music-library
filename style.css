@@ -759,12 +759,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .container { padding: 20px 14px 48px; }
   .app-header { align-items: flex-start; }
   .header-actions { width: 100%; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; }
   .tab { flex: none; }
   .file-card { flex-direction: column; align-items: stretch; gap: 12px; }
   .file-name { white-space: normal; }
   .file-actions { width: 100%; justify-content: flex-end; }
-  .stats .stat { padding: 14px; }
+  .stats .stat { padding: 14px; min-width: 0; }
   .stat-value { font-size: 20px; }
   .modal { padding: 20px; }
   .toast { left: 14px; right: 14px; bottom: 14px; }
