@@ -9,24 +9,36 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
-        <h1>♫ <span>Music</span> Library</h1>
-        <div class="subtitle">Admin Panel</div>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor" stroke="none"/><circle cx="17" cy="16" r="3" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Music Library</h1>
+          <div class="subtitle">Admin Panel</div>
+        </div>
       </div>
       <div class="header-actions">
-        <button id="theme-toggle" class="btn-icon" title="Toggle theme">🌙</button>
         <a href="/" class="btn btn-outline btn-sm">Library</a>
         <button id="reports-btn" class="btn btn-outline btn-sm" style="display:none">Reports</button>
         <button id="logout-btn" class="btn btn-outline btn-sm" style="display:none">Logout</button>
+        <button id="theme-toggle" class="btn-icon theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
       </div>
     </header>
 
     <div id="admin-content" style="display:none">
       <div class="upload-area" id="upload-area">
-        <div class="upload-icon">📂</div>
+        <div class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        </div>
         <h3>Upload Files</h3>
-        <p>Drop .zip, .mid, .midi, .txt files here langsung</p>
+        <p>Drop .zip, .mid, .midi or .txt files here</p>
         <input type="file" id="file-input" accept=".zip,.mid,.midi,.txt" multiple>
         <div class="upload-category">
           <label>Category:</label>
@@ -41,7 +53,10 @@
       </div>
 
       <details class="settings-panel" id="settings-panel">
-        <summary>⚙️ Settings</summary>
+        <summary>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="var(--surface)"/><circle cx="15" cy="12" r="2.2" fill="var(--surface)"/><circle cx="8" cy="17" r="2.2" fill="var(--surface)"/></svg>
+          Settings
+        </summary>
         <div class="settings-body">
           <div class="settings-section">
             <h4>Categories</h4>
@@ -53,17 +68,17 @@
           </div>
           <div class="settings-section">
             <h4>Tutorial</h4>
-            <label style="font-size:13px;color:#888">Title</label>
+            <label>Title</label>
             <input type="text" id="tutorial-title-input" class="settings-input">
-            <label style="font-size:13px;color:#888;margin-top:8px">Content</label>
+            <label>Content</label>
             <textarea id="tutorial-content-input" rows="6" class="settings-textarea"></textarea>
           </div>
           <button class="btn btn-primary" id="save-settings-btn" style="margin-top:12px">Save Settings</button>
         </div>
       </details>
 
-      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
-        <input type="text" id="search-input" class="search-input" placeholder="Search files..." style="margin-bottom:0;flex:1;min-width:180px">
+      <div class="toolbar">
+        <input type="text" id="search-input" class="search-input" placeholder="Search files...">
         <select id="sort-select" class="sort-select">
           <option value="name">A-Z</option>
           <option value="date" selected>Last Upload</option>
@@ -72,8 +87,8 @@
 
       <div class="tabs" id="admin-category-tabs"></div>
 
-      <div id="bulk-bar" style="display:none;align-items:center;gap:10px;padding:12px 16px;background:var(--bg-card);border:1px solid #6c5ce7;border-radius:10px;margin-bottom:12px;flex-wrap:wrap">
-        <span id="bulk-count" style="font-size:14px;color:var(--text)">0 selected</span>
+      <div id="bulk-bar" class="bulk-bar" style="display:none">
+        <span id="bulk-count" class="bulk-count">0 selected</span>
         <div class="c-dropdown" id="bulk-cat-dropdown" style="flex:1;min-width:120px">
           <button class="c-dropdown-btn" type="button">
             <span class="c-dropdown-label">West</span>
@@ -89,19 +104,21 @@
 
       <div id="file-list">
         <div class="empty-state" id="empty-state">
-          <div class="icon">📦</div>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M12 7v14"/></svg>
+          </div>
           <h3>No files uploaded</h3>
           <p>Drop a ZIP file above to get started.</p>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px" id="select-all-bar">
+        <div class="mini-bar" id="select-all-bar">
           <button id="select-toggle-btn" class="btn btn-outline btn-sm">Select</button>
-          <label id="select-all-label" style="display:none;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);cursor:pointer">
+          <label id="select-all-label" style="display:none">
             <input type="checkbox" id="select-all-cb"> Select All
           </label>
         </div>
         <div class="file-grid" id="file-grid"></div>
-        <div id="save-cat-bar" style="display:none;position:sticky;bottom:0;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 20px;margin-top:12px;align-items:center;justify-content:space-between">
-          <span style="font-size:14px;color:var(--text)">🔄 Category changes pending</span>
+        <div id="save-cat-bar" class="save-bar" style="display:none">
+          <span>Category changes pending</span>
           <button id="save-cat-btn" class="btn btn-primary btn-sm">Save Changes</button>
         </div>
       </div>
@@ -111,9 +128,9 @@
   <div class="overlay" id="zipname-overlay">
     <div class="modal">
       <h2>Name your ZIP</h2>
-      <p style="color:#888;font-size:13px;margin-bottom:12px">Files will be zipped automatically</p>
-      <input type="text" id="zipname-input" placeholder="e.g. Feast - Nina.zip" style="width:100%;padding:12px 16px;background:#0e0e15;border:1px solid #2a2a3a;border-radius:8px;color:#fff;font-size:14px;outline:none;margin-bottom:16px">
-      <div class="error" id="zipname-error" style="color:#e74c3c;font-size:13px;margin-bottom:12px;display:none">Please enter a name</div>
+      <p>Files will be zipped automatically</p>
+      <input type="text" id="zipname-input" placeholder="e.g. Feast - Nina.zip">
+      <div class="error" id="zipname-error" style="display:none">Please enter a name</div>
       <div class="modal-actions">
         <button class="btn btn-outline btn-sm" id="zipname-cancel">Cancel</button>
         <button class="btn btn-primary btn-sm" id="zipname-confirm">Zip & Upload</button>
@@ -203,12 +220,10 @@
     function initTheme() {
       const isLight = localStorage.getItem('theme') === 'light';
       document.body.classList.toggle('light-mode', isLight);
-      themeToggle.textContent = isLight ? '☀️' : '🌙';
     }
     themeToggle.addEventListener('click', () => {
       const isLight = document.body.classList.toggle('light-mode');
       localStorage.setItem('theme', isLight ? 'light' : 'dark');
-      themeToggle.textContent = isLight ? '☀️' : '🌙';
     });
     initTheme();
 
@@ -217,18 +232,26 @@
       return name.replace(/\.(zip|mid|midi|txt)$/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
     }
 
+    const ICONS = {
+      midi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v9M15 5v9M3 14h18"/></svg>',
+      text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>',
+      zip:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M12 7v14"/></svg>',
+      search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>'
+    };
+
     function fileIcon(name) {
-      if (name.match(/\.(mid|midi)$/i)) return '🎹';
-      if (name.match(/\.txt$/i)) return '📄';
-      return '📦';
+      if (name.match(/\.(mid|midi)$/i)) return ICONS.midi;
+      if (name.match(/\.txt$/i)) return ICONS.text;
+      return ICONS.zip;
     }
 
     function formatSize(bytes) {
       if (bytes === 0) return '0 B';
       const k = 1024;
       const sizes = ['B', 'KB', 'MB', 'GB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+      const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
+      const value = bytes / Math.pow(k, i);
+      return (i === 0 ? Math.floor(value) : Math.floor(value * 10) / 10) + ' ' + sizes[i];
     }
 
     function formatDate(dateStr) {
@@ -502,7 +525,7 @@
         filtered = filtered.filter(f => cleanName(f.name).toLowerCase().includes(searchQuery));
       }
       if (!filtered.length && !files.length) { emptyState.style.display = 'block'; fileGrid.innerHTML = ''; return; }
-      if (!filtered.length) { emptyState.style.display = 'block'; emptyState.innerHTML = '<div class="icon">🔍</div><h3>No results</h3><p>Try a different search query.</p>'; fileGrid.innerHTML = ''; return; }
+      if (!filtered.length) { emptyState.style.display = 'block'; emptyState.innerHTML = `<div class="icon">${ICONS.search}</div><h3>No results</h3><p>Try a different search query.</p>`; fileGrid.innerHTML = ''; return; }
       emptyState.style.display = 'none';
       fileGrid.innerHTML = filtered.map(f => {
         const cat = fileCategories[f.name] || '';
@@ -510,7 +533,7 @@
         const cbHtml = selectMode ? `<input type="checkbox" class="file-checkbox" data-filename="${f.name.replace(/"/g, '&quot;')}" ${checked} onchange="toggleSelect('${f.name.replace(/'/g, "\\'")}')">` : '';
         return `<div class="file-card">${cbHtml}<div class="file-info"><div class="file-icon">${fileIcon(f.name)}</div><div>
           <div class="file-name" title="${f.name}">${cleanName(f.name)}</div>
-          <div class="file-meta"><span class="cat-badge">${cat || 'Unorganized'}</span> ${formatSize(f.size)} &middot; ${formatDate(f.uploadedAt)}</div>
+          <div class="file-meta"><span class="cat-badge ${cat ? '' : 'cat-badge-unorg'}">${cat || 'Unorganized'}</span> ${formatSize(f.size)} &middot; ${formatDate(f.uploadedAt)}</div>
         </div></div></div>`
       }).join('');
       // Attach dropdown to each file card
