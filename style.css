@@ -144,6 +144,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .brand .subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
 .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.header-primary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.header-utils { display: flex; align-items: center; gap: 4px; }
 
 /* ---------- Buttons ---------- */
 
@@ -757,8 +759,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 @media (max-width: 640px) {
   .container { padding: 20px 14px 48px; }
-  .app-header { align-items: flex-start; }
-  .header-actions { width: 100%; }
+  .app-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand utils" "actions actions";
+    align-items: center;
+    row-gap: 14px;
+  }
+  .brand { grid-area: brand; }
+  .header-actions { display: contents; }
+  .header-primary { grid-area: actions; width: 100%; }
+  .header-utils { grid-area: utils; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; }
   .tab { flex: none; }
